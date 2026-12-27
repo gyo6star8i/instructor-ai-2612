@@ -7,6 +7,7 @@ const CFG = {
   url: 'https://yicxyzjbstovawdorsaw.supabase.co',
   key: 'sb_publishable_HUWxRT8tnObK0Xg8SNfGwg_JpkQqIKV',   // 공개용 키 (브라우저에 두는 키)
   room: 'kyungwoon-261229',
+  join: 'joo.is/kw-ai',   // 학습자 접속 주소 (접속 화면에 크게 표시)
   pinHash: 'ffebfc43f13c60ab7608e08580cfd8dfcb48b476c6666081cdc9745ae4c6dfb2'   // PIN 1229
 };
 const PAGE = window.PAGE || {id: 'index'};
@@ -30,8 +31,10 @@ ui.innerHTML = `
   <button class="folb">따라오기 <span>꺼짐</span></button>
   <button class="lockb">화면 잠그기 <span>꺼짐</span></button>
   <button class="sumb">지금 이 장으로 모두 이동</button>
+  <button class="joinb">접속 화면 띄우기</button>
   <div class="st">따라오기를 켜면 학습자 화면이 강사가 넘기는 대로 넘어갑니다.</div>
   <button class="mini hide">패널 접기</button><button class="mini quit">강사 모드 끄기</button></div>
+<div class="joinscr"><div class="jt">휴대전화로 접속하세요</div><img src="join-qr.png" alt="학습자 접속 QR"><div class="ju"></div><div class="jn"><b>0</b>명 접속 중</div><button class="btn line jx">닫기</button></div>
 <div class="pinbox"><form><b>강사 모드</b><span style="color:var(--sub);font-size:14px">PIN을 입력하세요</span><input type="password" inputmode="numeric" autocomplete="off" maxlength="12"><div class="err"></div><div class="row"><button type="button" class="btn line cancel">취소</button><button class="btn">확인</button></div></form></div>`;
 document.body.appendChild(ui);
 const chip = $('.live-chip'), lock = $('.lock'), lockTm = $('.lock .tm'), panel = $('.tpanel'), fab = $('.tfab');
@@ -49,7 +52,7 @@ function connect(){
     if(!teacher) return;
     const st = ch.presenceState(); let n = 0;
     Object.values(st).forEach(a => a.forEach(m => {if(m.role === 's') n++}));
-    $('.tpanel .cnt b').textContent = n});
+    $('.tpanel .cnt b').textContent = n; $('.joinscr .jn b').textContent = n});
   ch.subscribe(async status => {
     online = status === 'SUBSCRIBED';
     if(teacher) $('.tpanel .conn').textContent = online ? '● 연결됨' : '연결 중…';
@@ -80,6 +83,10 @@ function startTeacher(){
   $('.hide').onclick = () => {panel.classList.remove('on'); fab.classList.add('on')};
   fab.onclick = () => {fab.classList.remove('on'); panel.classList.add('on')};
   $('.quit').onclick = () => {T.follow = false; T.lock = false; sendState(); ls.set('teacher', '0'); ls.set('follow', '0'); ls.set('lock', '0'); setTimeout(() => {location.href = location.pathname + location.hash}, 300)};
+  // 강사 모드에서는 다른 페이지로 옮겨도 강사 모드가 유지되게 내부 링크에 ?t 를 붙입니다.
+  document.querySelectorAll('a[href]').forEach(a => {const h = a.getAttribute('href'); if(/^[\w-]+\.html/.test(h) && !/[?&]t\b/.test(h)) a.setAttribute('href', h.replace(/^([\w-]+\.html)/, '$1?t'))});
+  const js = $('.joinscr'); $('.joinscr .ju').textContent = CFG.join;
+  $('.joinb').onclick = () => js.classList.add('on'); $('.joinscr .jx').onclick = () => js.classList.remove('on');
   if(App){App.hooks.push(() => sendState()); App.onTimerUser = () => sendState()}
   setInterval(sendState, 6000);
   connect();
