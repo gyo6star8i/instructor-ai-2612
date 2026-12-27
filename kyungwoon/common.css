@@ -230,3 +230,5 @@ body.follow nav button,body.follow .foot .prev,body.follow .foot .next{pointer-e
 .joinscr .ju{font-size:min(9vw,76px);font-weight:800;letter-spacing:-.03em;color:var(--blue)}
 .joinscr .jn{font-size:22px;color:var(--sub)}
 .joinscr .jn b{color:var(--ink);font-size:34px;margin-right:4px}
+.tpanel button.resetb{background:none;border:1px solid var(--line);color:var(--orange)}
+.tpanel button.resetb span{background:#fff1e5;color:var(--orange)}

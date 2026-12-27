@@ -32,6 +32,7 @@ ui.innerHTML = `
   <button class="lockb">화면 잠그기 <span>꺼짐</span></button>
   <button class="sumb">지금 이 장으로 모두 이동</button>
   <button class="joinb">접속 화면 띄우기</button>
+  <button class="resetb">전체 초기화 <span>모두 풀기</span></button>
   <div class="st">따라오기를 켜면 학습자 화면이 강사가 넘기는 대로 넘어갑니다.</div>
   <button class="mini hide">패널 접기</button><button class="mini quit">강사 모드 끄기</button></div>
 <div class="joinscr"><div class="jt">휴대전화로 접속하세요</div><img src="join-qr.png" alt="학습자 접속 QR"><div class="ju"></div><div class="jn"><b>0</b>명 접속 중</div><button class="btn line jx">닫기</button></div>
@@ -48,6 +49,10 @@ function connect(){
   ch.on('broadcast', {event: 'state'}, ({payload}) => {if(!teacher) applyState(payload)});
   ch.on('broadcast', {event: 'goto'}, ({payload}) => {if(!teacher) gotoCmd(payload)});
   ch.on('broadcast', {event: 'hello'}, () => {if(teacher) sendState()});
+  ch.on('broadcast', {event: 'reset'}, () => {
+    if(teacher){T.follow = false; T.lock = false; ls.set('follow', '0'); ls.set('lock', '0'); paintPanel(); return}
+    S = {...(S || {}), follow: false, lock: false}; lastSeen = Date.now();
+    lock.classList.remove('on'); document.body.classList.remove('follow'); setChip('')});
   ch.on('presence', {event: 'sync'}, () => {
     if(!teacher) return;
     const st = ch.presenceState(); let n = 0;
@@ -68,7 +73,8 @@ function curTimer(){
   return t ? {page: PAGE.id, ti: t.ti, left: t.left, running: t.running} : null;
 }
 function stateNow(){return {page: PAGE.id, idx: App ? App.cur : 0, follow: T.follow, lock: T.lock, timer: curTimer(), at: Date.now()}}
-function sendState(){if(teacher && ch && online) ch.send({type: 'broadcast', event: 'state', payload: stateNow()})}
+// 강사 탭이 여러 개 열려 있어도 지금 보고 있는 탭만 신호를 보냅니다.
+function sendState(force){if(!teacher || !ch || !online) return; if(document.hidden && !force) return; ch.send({type: 'broadcast', event: 'state', payload: stateNow()})}
 function paintPanel(){
   $('.folb').classList.toggle('on', T.follow); $('.folb span').textContent = T.follow ? '켜짐' : '꺼짐';
   $('.lockb').classList.toggle('on', T.lock); $('.lockb span').textContent = T.lock ? '잠김' : '꺼짐';
@@ -80,15 +86,21 @@ function startTeacher(){
   $('.folb').onclick = () => {T.follow = !T.follow; ls.set('follow', T.follow ? '1' : '0'); paintPanel(); sendState()};
   $('.lockb').onclick = () => {T.lock = !T.lock; ls.set('lock', T.lock ? '1' : '0'); paintPanel(); sendState()};
   $('.sumb').onclick = () => {if(ch && online){ch.send({type: 'broadcast', event: 'goto', payload: {page: PAGE.id, idx: App ? App.cur : 0}}); toast && toast('학습자 화면을 이 장으로 보냈습니다')}};
+  $('.resetb').onclick = () => {T.follow = false; T.lock = false; ls.set('follow', '0'); ls.set('lock', '0'); paintPanel();
+    if(ch && online){ch.send({type: 'broadcast', event: 'reset', payload: {}}); sendState(true)}
+    window.toast && toast('모든 화면의 따라오기와 잠금을 풀었습니다')};
   $('.hide').onclick = () => {panel.classList.remove('on'); fab.classList.add('on')};
   fab.onclick = () => {fab.classList.remove('on'); panel.classList.add('on')};
-  $('.quit').onclick = () => {T.follow = false; T.lock = false; sendState(); ls.set('teacher', '0'); ls.set('follow', '0'); ls.set('lock', '0'); setTimeout(() => {location.href = location.pathname + location.hash}, 300)};
+  $('.quit').onclick = () => {T.follow = false; T.lock = false; sendState(true); ls.set('teacher', '0'); ls.set('follow', '0'); ls.set('lock', '0'); setTimeout(() => {location.href = location.pathname + location.hash}, 300)};
   // 강사 모드에서는 다른 페이지로 옮겨도 강사 모드가 유지되게 내부 링크에 ?t 를 붙입니다.
   document.querySelectorAll('a[href]').forEach(a => {const h = a.getAttribute('href'); if(/^[\w-]+\.html/.test(h) && !/[?&]t\b/.test(h)) a.setAttribute('href', h.replace(/^([\w-]+\.html)/, '$1?t'))});
   const js = $('.joinscr'); $('.joinscr .ju').textContent = CFG.join;
   $('.joinb').onclick = () => js.classList.add('on'); $('.joinscr .jx').onclick = () => js.classList.remove('on');
   if(App){App.hooks.push(() => sendState()); App.onTimerUser = () => sendState()}
-  setInterval(sendState, 6000);
+  setInterval(() => sendState(), 6000);
+  // 다른 강사 탭에서 바꾼 따라오기·잠금을 이 탭에도 반영합니다.
+  window.addEventListener('storage', e => {if(e.key === 'ky-live-follow' || e.key === 'ky-live-lock'){T.follow = ls.get('follow') === '1'; T.lock = ls.get('lock') === '1'; paintPanel()}});
+  document.addEventListener('visibilitychange', () => {if(!document.hidden){T.follow = ls.get('follow') === '1'; T.lock = ls.get('lock') === '1'; paintPanel(); sendState()}});
   connect();
 }
 async function sha(s){const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')}
