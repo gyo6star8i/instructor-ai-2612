@@ -32,13 +32,14 @@ body{background:var(--bg)}
 .addr .dots{display:flex;gap:6px}.addr .dots i{width:10px;height:10px;border-radius:50%;background:#d0d7de;display:block}
 .addr .url{flex:1;background:#fff;border:1px solid #d0d7de;border-radius:999px;padding:5px 14px;font-size:13px;color:#59636e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .addr .badge{font-size:11.5px;font-weight:700;color:#bc4c00;background:#fff1e5;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.ghh{display:flex;align-items:center;gap:12px;background:#f6f8fa;border-bottom:1px solid #d0d7de;padding:12px 16px}
+.ghh{display:flex;align-items:center;gap:10px;background:#f6f8fa;border-bottom:1px solid #d0d7de;padding:12px 16px}
 .ghh .logo{width:30px;height:30px;border-radius:50%;background:#1f2328;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-.ghh .crumb{font-size:15px}.ghh .crumb b{font-weight:600}
+.ghh .crumb{font-size:15px;white-space:nowrap;flex:none}.ghh .crumb b{font-weight:600}
 .ghh .sp{flex:1}
-.ghh .search{border:1px solid #d0d7de;border-radius:8px;padding:5px 12px;color:#59636e;font-size:13px;background:#fff;min-width:150px}
-.ghh .ic{width:32px;height:32px;border:1px solid #d0d7de;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#fff}
-.ghh .av{width:32px;height:32px;border-radius:50%;background:#8250df;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ghh .search{border:1px solid #d0d7de;border-radius:8px;padding:5px 12px;color:#59636e;font-size:13px;background:#fff;flex:0 1 170px;min-width:60px;white-space:nowrap}
+.ghh .search .tx{display:block;overflow:hidden;text-overflow:ellipsis}
+.ghh .ic{min-width:32px;height:32px;flex:none;white-space:nowrap;gap:4px;box-sizing:border-box;border:1px solid #d0d7de;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#fff}
+.ghh .av{flex:none;width:32px;height:32px;border-radius:50%;background:#8250df;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
 .tabs2{display:flex;gap:2px;padding:10px 16px 0;border-bottom:1px solid #d0d7de;background:#f6f8fa;overflow-x:auto}
 .tabs2 span{padding:10px 12px;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;color:#1f2328}
 .tabs2 span.cur{border-color:#fd8c73;font-weight:600}
@@ -98,6 +99,7 @@ body{background:var(--bg)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:12px 2px 0}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
 @media(max-width:1100px){.stage{grid-template-columns:1fr}.tip{position:static}}
+@media(max-width:1280px){.ghh .ic.bell{display:none}}
 @media(max-width:900px){.wrap2{grid-template-columns:1fr;padding:14px 12px 120px}.side{position:static;display:flex;overflow-x:auto;gap:6px}.side .grp{display:none}.side button{white-space:nowrap;background:var(--surface)}
  .hero2 h1{font-size:28px}.cols,.setl{grid-template-columns:1fr}.box2 .fl{grid-template-columns:22px 1fr 70px}.box2 .fl .m.c{display:none}.ghh .search{display:none}.ghh{flex-wrap:wrap}.ghh .sp{flex-basis:100%;height:0}.plusList{right:auto!important;left:-70px;min-width:205px!important}}
 </style></head><body>
@@ -118,8 +120,8 @@ body{background:var(--bg)}
 <!-- 1. 내 첫 화면 -->
 <section class="scene" data-url="github.com" data-title="로그인한 첫 화면" data-group="시작하기"
  data-lead="깃허브에 로그인하면 보이는 첫 화면입니다. 메뉴가 많아 보이지만, 수업 자료를 올리는 데 쓰는 것은 몇 개뿐입니다."
- data-do="번호가 붙은 곳을 하나씩 눌러 보세요. 오른쪽 위 ＋ ▾를 누르면 메뉴가 펼쳐집니다. 그중 New repository를 골라 저장소를 만들러 갑니다.">
-<div class="ghh"><span class="logo">GH</span><span class="crumb hs" data-t="dash"><b>Dashboard</b></span><span class="sp"></span><span class="search hs" data-t="search">Type / to search</span><span class="ic hs" data-t="cmdp" style="font-family:monospace;font-size:13px">&gt;_</span><span class="ic hs" data-t="copilot" style="width:auto;padding:0 8px">✦ ▾</span><span class="menuDrop"><span class="ic hs" data-t="plus" style="width:auto;padding:0 8px">＋ ▾</span><div class="list plusList"><span class="hs" data-t="newissue">◎ New issue</span><span class="hs go" data-t="newrepo" data-go="new">▣ New repository</span><span class="hs" data-t="importrepo">⤒ Import repository</span><hr><span class="hs" data-t="codespace">▭ New codespace</span><span class="hs" data-t="gist">&lt;&gt; New gist</span><hr><span class="hs" data-t="org">▦ New organization</span><span class="hs" data-t="newproject">▥ New project</span></div></span><span class="ic hs" data-t="myissues">◎</span><span class="ic">🔔</span><span class="av hs" data-t="avatar">K</span></div>
+ data-do="번호가 붙은 곳을 하나씩 눌러 보세요. 오른쪽 위 + ▾ 단추를 누르면 메뉴가 펼쳐집니다. 그중 New repository를 골라 저장소를 만들러 갑니다.">
+<div class="ghh"><span class="logo">GH</span><span class="crumb hs" data-t="dash"><b>Dashboard</b></span><span class="sp"></span><span class="search hs" data-t="search"><span class="tx">Type / to search</span></span><span class="ic hs" data-t="cmdp" style="font-family:monospace;font-size:13px">&gt;_</span><span class="ic hs" data-t="copilot" style="padding:0 9px">✦ ▾</span><span class="menuDrop"><span class="ic hs" data-t="plus" style="padding:0 9px">+ ▾</span><div class="list plusList"><span class="hs" data-t="newissue">◎ New issue</span><span class="hs go" data-t="newrepo" data-go="new">▣ New repository</span><span class="hs" data-t="importrepo">⤒ Import repository</span><hr><span class="hs" data-t="codespace">▭ New codespace</span><span class="hs" data-t="gist">&lt;&gt; New gist</span><hr><span class="hs" data-t="org">▦ New organization</span><span class="hs" data-t="newproject">▥ New project</span></div></span><span class="ic hs" data-t="myissues">◎</span><span class="ic bell">🔔</span><span class="av hs" data-t="avatar">K</span></div>
 <div class="gbody" style="min-height:330px"><div class="cols"><div>
 <div class="box2"><div class="hd"><b>Top repositories</b><span class="sp" style="flex:1"></span><span class="btn2 green hs go" data-t="newbtn" data-go="new">New</span></div>
 <div class="fl" style="grid-template-columns:1fr"><span class="m">아직 저장소가 없습니다.</span></div></div>
@@ -261,14 +263,14 @@ git commit -m "first commit"</div></div>
 const T = {
  dash:['상단 왼쪽','대시보드','로그인하면 처음 보이는 내 첫 화면입니다. 왼쪽 위 동그란 로고를 누르면 언제든 여기로 돌아옵니다.','later'],
  search:['상단 검색','검색','다른 사람의 저장소나 코드를 찾을 때 씁니다. 수업 자료를 올리는 데는 쓰지 않습니다.','later'],
- plus:['상단 ＋','새로 만들기 ＋ ▾','누르면 무엇을 새로 만들지 고르는 메뉴가 펼쳐집니다. 수업 자료를 올릴 때는 그중 New repository(새 저장소)만 고르면 됩니다. 펼쳐진 항목도 하나씩 눌러 보세요.','must'],
- newissue:['＋ 메뉴','New issue','저장소에 오류나 할 일을 적는 메모(이슈)를 새로 씁니다. 혼자 수업 자료를 올릴 때는 쓰지 않습니다.','later'],
- newrepo:['＋ 메뉴','New repository','새 저장소, 곧 수업 자료를 담을 폴더를 만듭니다. 이번 실습에서 고르는 항목은 이것 하나입니다. 한 번 더 누르면 다음 화면으로 갑니다.','must'],
- importrepo:['＋ 메뉴','Import repository','다른 곳(다른 서비스)에 있는 저장소를 주소로 통째로 가져옵니다. 수업 자료를 처음 올릴 때는 필요 없습니다.','later'],
- codespace:['＋ 메뉴','New codespace','브라우저 안에서 여는 개발용 작업 공간(코드 편집기)입니다. 무료 사용 시간이 정해져 있고, 수업 자료 올리기에는 필요 없습니다.','later'],
- gist:['＋ 메뉴','New gist','코드 조각이나 짧은 메모 한 개를 주소로 나누는 기능입니다. 요청문(프롬프트)이나 짧은 코드를 동료 교수님과 나눌 때 쓸 수 있습니다.','later'],
- org:['＋ 메뉴','New organization','학과·연구실처럼 여러 사람이 함께 쓰는 단체 계정을 만듭니다. 학과 공동 저장소를 운영할 때 씁니다. 개인 수업 자료에는 필요 없습니다.','later'],
- newproject:['＋ 메뉴','New project','할 일을 카드로 옮기며 관리하는 보드(칸반)를 만듭니다. 몰라도 됩니다.','later'],
+ plus:['상단 +','새로 만들기 + ▾','누르면 무엇을 새로 만들지 고르는 메뉴가 펼쳐집니다. 수업 자료를 올릴 때는 그중 New repository(새 저장소)만 고르면 됩니다. 펼쳐진 항목도 하나씩 눌러 보세요.','must'],
+ newissue:['+ 메뉴','New issue','저장소에 오류나 할 일을 적는 메모(이슈)를 새로 씁니다. 혼자 수업 자료를 올릴 때는 쓰지 않습니다.','later'],
+ newrepo:['+ 메뉴','New repository','새 저장소, 곧 수업 자료를 담을 폴더를 만듭니다. 이번 실습에서 고르는 항목은 이것 하나입니다. 한 번 더 누르면 다음 화면으로 갑니다.','must'],
+ importrepo:['+ 메뉴','Import repository','다른 곳(다른 서비스)에 있는 저장소를 주소로 통째로 가져옵니다. 수업 자료를 처음 올릴 때는 필요 없습니다.','later'],
+ codespace:['+ 메뉴','New codespace','브라우저 안에서 여는 개발용 작업 공간(코드 편집기)입니다. 무료 사용 시간이 정해져 있고, 수업 자료 올리기에는 필요 없습니다.','later'],
+ gist:['+ 메뉴','New gist','코드 조각이나 짧은 메모 한 개를 주소로 나누는 기능입니다. 요청문(프롬프트)이나 짧은 코드를 동료 교수님과 나눌 때 쓸 수 있습니다.','later'],
+ org:['+ 메뉴','New organization','학과·연구실처럼 여러 사람이 함께 쓰는 단체 계정을 만듭니다. 학과 공동 저장소를 운영할 때 씁니다. 개인 수업 자료에는 필요 없습니다.','later'],
+ newproject:['+ 메뉴','New project','할 일을 카드로 옮기며 관리하는 보드(칸반)를 만듭니다. 몰라도 됩니다.','later'],
  cmdp:['상단 >_','명령 팔레트','키보드로 메뉴와 저장소를 찾아 이동하는 기능입니다. 마우스로 다 할 수 있으니 몰라도 됩니다.','later'],
  copilot:['상단 ✦','AI 도우미(Copilot)','깃허브의 AI 도우미 메뉴입니다. 이번 연수에서는 Claude·Gemini로 만들기 때문에 쓰지 않습니다.','later'],
  myissues:['상단 ◎','내 이슈 목록','내가 쓰거나 관련된 이슈(메모) 목록입니다. 몰라도 됩니다.','later'],
