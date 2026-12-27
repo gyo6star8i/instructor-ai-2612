@@ -80,7 +80,12 @@ body{background:var(--bg)}
 .st-ok{color:#1a7f37;font-weight:700}.st-run{color:#bf8700;font-weight:700}.st-no{color:#d1242f;font-weight:700}
 .menuDrop{position:relative;display:inline-block}
 .menuDrop .list{position:absolute;right:0;top:110%;background:#fff;border:1px solid #d0d7de;border-radius:8px;box-shadow:0 8px 24px rgba(140,149,159,.2);min-width:180px;z-index:2;padding:6px 0}
-.menuDrop .list span{display:block;padding:7px 14px;font-size:14px}
+.menuDrop .list span{display:block;padding:7px 14px;font-size:14px;margin:2px 6px;white-space:nowrap}
+.menuDrop .list hr{border:0;border-top:1px solid #d0d7de;margin:6px 0}
+.plusList{display:none;min-width:230px!important;z-index:5!important}
+.plusList.open{display:block}
+.plusList .hs{display:flex!important;align-items:center;gap:8px}
+.plusList .hs .mk{position:static;order:-1;flex:none;box-shadow:none;padding:0!important;margin:0!important;width:20px;height:20px;display:flex!important;font-size:11.5px}
 /* 누를 수 있는 곳 */
 .hs{position:relative;cursor:pointer;border-radius:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,background .2s}
 .hs:hover{outline-color:#0071e366}
@@ -94,7 +99,7 @@ body{background:var(--bg)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
 @media(max-width:1100px){.stage{grid-template-columns:1fr}.tip{position:static}}
 @media(max-width:900px){.wrap2{grid-template-columns:1fr;padding:14px 12px 120px}.side{position:static;display:flex;overflow-x:auto;gap:6px}.side .grp{display:none}.side button{white-space:nowrap;background:var(--surface)}
- .hero2 h1{font-size:28px}.cols,.setl{grid-template-columns:1fr}.box2 .fl{grid-template-columns:22px 1fr 70px}.box2 .fl .m.c{display:none}.ghh .search{display:none}}
+ .hero2 h1{font-size:28px}.cols,.setl{grid-template-columns:1fr}.box2 .fl{grid-template-columns:22px 1fr 70px}.box2 .fl .m.c{display:none}.ghh .search{display:none}.ghh{flex-wrap:wrap}.ghh .sp{flex-basis:100%;height:0}.plusList{right:auto!important;left:-70px;min-width:205px!important}}
 </style></head><body>
 <header class="top"><div><div class="course">경운대학교 교수 역량강화 연수 · 덤 자료</div><div class="name">깃허브 둘러보기 · 눌러 보며 익히는 연습 화면</div></div>
 <div class="who"><a class="btn line" href="index.html" style="padding:7px 14px;font-size:14px">실습 페이지로</a></div></header>
@@ -113,9 +118,9 @@ body{background:var(--bg)}
 <!-- 1. 내 첫 화면 -->
 <section class="scene" data-url="github.com" data-title="로그인한 첫 화면" data-group="시작하기"
  data-lead="깃허브에 로그인하면 보이는 첫 화면입니다. 메뉴가 많아 보이지만, 수업 자료를 올리는 데 쓰는 것은 몇 개뿐입니다."
- data-do="번호가 붙은 곳을 하나씩 눌러 보세요. 다 봤으면 오른쪽 위 ＋ 단추를 눌러 저장소를 만들러 갑니다.">
-<div class="ghh"><span class="logo">GH</span><span class="crumb hs" data-t="dash"><b>Dashboard</b></span><span class="sp"></span><span class="search hs" data-t="search">Type / to search</span><span class="ic hs go" data-t="plus" data-go="new">＋</span><span class="ic">🔔</span><span class="av hs" data-t="avatar">K</span></div>
-<div class="gbody"><div class="cols"><div>
+ data-do="번호가 붙은 곳을 하나씩 눌러 보세요. 오른쪽 위 ＋ ▾를 누르면 메뉴가 펼쳐집니다. 그중 New repository를 골라 저장소를 만들러 갑니다.">
+<div class="ghh"><span class="logo">GH</span><span class="crumb hs" data-t="dash"><b>Dashboard</b></span><span class="sp"></span><span class="search hs" data-t="search">Type / to search</span><span class="ic hs" data-t="cmdp" style="font-family:monospace;font-size:13px">&gt;_</span><span class="ic hs" data-t="copilot" style="width:auto;padding:0 8px">✦ ▾</span><span class="menuDrop"><span class="ic hs" data-t="plus" style="width:auto;padding:0 8px">＋ ▾</span><div class="list plusList"><span class="hs" data-t="newissue">◎ New issue</span><span class="hs go" data-t="newrepo" data-go="new">▣ New repository</span><span class="hs" data-t="importrepo">⤒ Import repository</span><hr><span class="hs" data-t="codespace">▭ New codespace</span><span class="hs" data-t="gist">&lt;&gt; New gist</span><hr><span class="hs" data-t="org">▦ New organization</span><span class="hs" data-t="newproject">▥ New project</span></div></span><span class="ic hs" data-t="myissues">◎</span><span class="ic">🔔</span><span class="av hs" data-t="avatar">K</span></div>
+<div class="gbody" style="min-height:330px"><div class="cols"><div>
 <div class="box2"><div class="hd"><b>Top repositories</b><span class="sp" style="flex:1"></span><span class="btn2 green hs go" data-t="newbtn" data-go="new">New</span></div>
 <div class="fl" style="grid-template-columns:1fr"><span class="m">아직 저장소가 없습니다.</span></div></div>
 <div style="margin-top:18px" class="hs" data-t="feed"><b>Home</b><p style="color:#59636e;margin:6px 0 0">다른 사람의 활동 소식과 추천 저장소가 이곳에 나옵니다.</p></div>
@@ -256,7 +261,17 @@ git commit -m "first commit"</div></div>
 const T = {
  dash:['상단 왼쪽','대시보드','로그인하면 처음 보이는 내 첫 화면입니다. 왼쪽 위 동그란 로고를 누르면 언제든 여기로 돌아옵니다.','later'],
  search:['상단 검색','검색','다른 사람의 저장소나 코드를 찾을 때 씁니다. 수업 자료를 올리는 데는 쓰지 않습니다.','later'],
- plus:['상단 ＋','새로 만들기','New repository(새 저장소)를 고르는 곳입니다. 수업 자료를 올릴 때 가장 먼저 누르는 단추입니다. 누르면 다음 화면으로 갑니다.','must'],
+ plus:['상단 ＋','새로 만들기 ＋ ▾','누르면 무엇을 새로 만들지 고르는 메뉴가 펼쳐집니다. 수업 자료를 올릴 때는 그중 New repository(새 저장소)만 고르면 됩니다. 펼쳐진 항목도 하나씩 눌러 보세요.','must'],
+ newissue:['＋ 메뉴','New issue','저장소에 오류나 할 일을 적는 메모(이슈)를 새로 씁니다. 혼자 수업 자료를 올릴 때는 쓰지 않습니다.','later'],
+ newrepo:['＋ 메뉴','New repository','새 저장소, 곧 수업 자료를 담을 폴더를 만듭니다. 이번 실습에서 고르는 항목은 이것 하나입니다. 한 번 더 누르면 다음 화면으로 갑니다.','must'],
+ importrepo:['＋ 메뉴','Import repository','다른 곳(다른 서비스)에 있는 저장소를 주소로 통째로 가져옵니다. 수업 자료를 처음 올릴 때는 필요 없습니다.','later'],
+ codespace:['＋ 메뉴','New codespace','브라우저 안에서 여는 개발용 작업 공간(코드 편집기)입니다. 무료 사용 시간이 정해져 있고, 수업 자료 올리기에는 필요 없습니다.','later'],
+ gist:['＋ 메뉴','New gist','코드 조각이나 짧은 메모 한 개를 주소로 나누는 기능입니다. 요청문(프롬프트)이나 짧은 코드를 동료 교수님과 나눌 때 쓸 수 있습니다.','later'],
+ org:['＋ 메뉴','New organization','학과·연구실처럼 여러 사람이 함께 쓰는 단체 계정을 만듭니다. 학과 공동 저장소를 운영할 때 씁니다. 개인 수업 자료에는 필요 없습니다.','later'],
+ newproject:['＋ 메뉴','New project','할 일을 카드로 옮기며 관리하는 보드(칸반)를 만듭니다. 몰라도 됩니다.','later'],
+ cmdp:['상단 >_','명령 팔레트','키보드로 메뉴와 저장소를 찾아 이동하는 기능입니다. 마우스로 다 할 수 있으니 몰라도 됩니다.','later'],
+ copilot:['상단 ✦','AI 도우미(Copilot)','깃허브의 AI 도우미 메뉴입니다. 이번 연수에서는 Claude·Gemini로 만들기 때문에 쓰지 않습니다.','later'],
+ myissues:['상단 ◎','내 이슈 목록','내가 쓰거나 관련된 이슈(메모) 목록입니다. 몰라도 됩니다.','later'],
  avatar:['상단 동그라미','내 프로필 메뉴','Your repositories(내 저장소 목록), Settings(계정 설정), Sign out(로그아웃)이 여기에 있습니다. 내가 만든 저장소를 다시 찾을 때 씁니다.','must'],
  newbtn:['초록 단추','New','＋ 단추와 같은 기능입니다. 새 저장소를 만듭니다. 누르면 다음 화면으로 갑니다.','must'],
  feed:['가운데','Home 소식','다른 사람들의 활동과 추천 저장소가 나옵니다. 몰라도 수업 자료를 올리는 데 지장이 없습니다.','later'],
@@ -340,7 +355,10 @@ function show(h){
   tip.innerHTML = html;
   const gb = tip.querySelector('[data-go]'); if(gb) gb.onclick = () => App.request(IDS.indexOf(gb.dataset.go));
 }
+document.addEventListener('click', () => document.querySelectorAll('.plusList.open').forEach(l => l.classList.remove('open')));
 document.querySelectorAll('.hs').forEach(h => h.addEventListener('click', e => {e.stopPropagation();
+  const pl = h.closest('.menuDrop') && h.closest('.menuDrop').querySelector('.plusList');
+  if(pl && h.dataset.t === 'plus') pl.classList.add('open');
   if(h.dataset.go && h.classList.contains('sel2')){App.request(IDS.indexOf(h.dataset.go)); return}
   show(h)}));
 function go(i){
