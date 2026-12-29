@@ -334,6 +334,12 @@ body{font-size:17px}
 .share img{flex:none;width:120px;height:120px;background:#fff;padding:6px;border-radius:12px}
 .quote{margin:60px auto 20px;max-width:900px;text-align:center;font-size:clamp(26px,3.6vw,40px);font-weight:700;line-height:1.45;letter-spacing:-.02em}
 .quote em{font-style:normal;color:var(--blue)}
+.who3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.who3>div{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:grid;gap:6px;align-content:start}
+.who3 .rec{outline:2px solid var(--blue)}
+.who3 .tag{justify-self:start;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px}
+.who3 .tag.gray{background:var(--line);color:var(--sub)}
+.who3 b{font-size:14px;color:var(--sub)}.who3 h4{margin:0;font-size:21px}.who3 p{margin:0;font-size:15.5px;line-height:1.65}.who3 small{color:var(--sub);font-size:13.5px}
 .totop{position:fixed;right:18px;bottom:22px;z-index:9;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;padding:11px 16px;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
 .totop.on{opacity:1;pointer-events:auto}
 .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:999px;font-size:15.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
@@ -490,6 +496,39 @@ DESIGN.md는 적용하고 싶은 디자인 가이드야.
 수정한 내용도 간단하게 정리해 줘.</pre></div>
 </section>
 
+<section class="th" id="more">
+<div class="head"><span class="stage">한 걸음 더</span><h2>게시판 붙이기</h2><p class="one">디자인 실습으로 만든 홈페이지는 화면(프론트엔드)만 있어서 글쓰기가 안 됩니다. 서버를 만들지 않고, 이미 쓰는 무료 도구를 글 저장소로 빌려 쓰면 됩니다. 먼저 <b>누가 글을 쓰는지</b>를 정하세요.</p></div>
+<div class="who3">
+<div class="rec"><span class="tag">가장 쉬움 · 추천</span><b>교수님만 쓰는 공지·강의자료</b><h4>구글 시트</h4><p>시트에 날짜·제목·내용·링크를 한 줄씩 적고 <b>파일 → 공유 → 웹에 게시 → CSV</b>. 홈페이지가 그 주소를 읽어 게시판처럼 보여 줍니다. 한 줄 추가하면 몇 분 안에 반영되고, 휴대전화 시트 앱으로도 올릴 수 있습니다.</p><small>게시한 시트는 누구나 볼 수 있으니 공개할 내용만 적습니다.</small></div>
+<div class="rec"><span class="tag">코드 거의 없음 · 추천</span><b>학생도 쓰는 질문·게시판</b><h4>패들렛 끼워 넣기</h4><p>홈페이지 안에 패들렛 보드를 그대로 넣으면 학생이 그 안에서 글을 씁니다. 글을 승인한 뒤 공개하도록 설정할 수 있습니다.</p><small>또는 구글 폼으로 질문을 받고, 답변은 교수님이 시트에 달아 위 방법으로 보여 줘도 됩니다.</small></div>
+<div><span class="tag gray">나중에</span><b>로그인·개인별 기록이 필요할 때</b><h4>Supabase</h4><p>데이터베이스와 로그인이 생겨 진짜 게시판이 됩니다. 이번 실습 페이지의 실시간 화면 제어에도 쓴 서비스입니다.</p><small>권한 설정을 잘못하면 아무나 글을 지울 수 있어 입문 단계에는 권하지 않습니다.</small></div>
+</div>
+<div class="tabs2" role="tablist" data-group="more"><button class="on" data-tab="tc">구글 시트 공지 게시판</button><button data-tab="td">패들렛 질문 게시판</button></div>
+<div class="tabp on" id="tc" data-group="more"><div class="codeb"><div class="ch"><span>요청문 · 구글 시트 공지 게시판</span><button class="copy" data-for="pd">프롬프트 복사</button></div><pre id="pd">내 홈페이지(index.html)에 &#x27;공지사항&#x27; 게시판을 추가해줘.
+글은 구글 시트에서 관리할 거야.
+
+[데이터]
+- 구글 시트를 &#x27;웹에 게시(CSV)&#x27;한 주소: 【CSV 주소】
+- 열 순서: 날짜, 제목, 내용, 링크(없으면 비움)
+
+[기능]
+- 최신 글이 위로, 처음엔 5개만 보이고 &#x27;더 보기&#x27;로 펼치기
+- 제목을 누르면 내용이 펼쳐짐, 링크가 있으면 버튼으로 표시
+- 시트를 못 읽으면 &quot;공지를 불러오지 못했습니다&quot; 안내
+
+[규칙]
+- 기존 디자인(DESIGN.md 규칙)과 기존 기능은 그대로 유지
+- 서버·유료 API 없이 브라우저에서만 동작
+- 수정한 index.html 전체를 한 번에 줘</pre></div><p class="disc">【CSV 주소】 자리에 웹에 게시한 CSV 주소를 넣으세요.</p></div>
+<div class="tabp" id="td" data-group="more"><div class="codeb"><div class="ch"><span>요청문 · 패들렛 질문 게시판</span><button class="copy" data-for="pe">프롬프트 복사</button></div><pre id="pe">내 홈페이지(index.html)에 학생 질문 게시판으로 패들렛 보드를 넣어줘.
+
+- 패들렛 보드 주소: 【패들렛 주소】
+- &#x27;질문 게시판&#x27; 메뉴와 섹션을 새로 만들고, 그 안에 보드를 화면 폭에 맞게 넣기
+- 휴대전화에서는 높이를 화면에 맞추고, 보드가 안 보이면 &#x27;새 창에서 열기&#x27; 버튼 표시
+- 기존 디자인(DESIGN.md 규칙)과 기존 기능은 그대로 유지
+- 수정한 index.html 전체를 한 번에 줘</pre></div><p class="disc">【패들렛 주소】 자리에 공유 링크를 넣으세요. 학생 이름 대신 별명으로 쓰도록 안내하면 좋습니다.</p></div>
+</section>
+
 <section class="th" id="mission">
 <div class="head"><span class="stage">실습 미션</span><h2>같은 콘텐츠, 서로 다른 디자인</h2><p class="one">동일한 콘텐츠에 각자 선택한 디자인 시스템을 적용하고 결과물을 비교해 봅시다.</p></div>
 <div class="tl"><div><b>3분</b><span>기본 웹사이트 제작</span></div><div><b>2분</b><span>디자인 탐색 및 선택</span></div><div><b>2분</b><span>디자인 파일 다운로드 및 첨부</span></div><div><b>3분</b><span>디자인 적용 및 개선</span></div><div><b>5분</b><span>결과물 공유 및 비교</span></div><div class="sum"><b>15분</b><span>총 실습 시간</span></div></div>
@@ -515,7 +554,7 @@ $$('.chip').forEach(c=>c.onclick=()=>copyText(c.dataset.hex.toUpperCase(),c.quer
 $$('[data-for]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.for);copyText(el.textContent,el,b)});
 $$('[data-copyfor]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.copyfor);copyText(el.textContent,el,b)});
 // 탭
-$$('.tabs2 button').forEach(b=>b.onclick=()=>{$$('.tabs2 button').forEach(x=>x.classList.toggle('on',x===b));$$('.tabp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab))});
+$$('.tabs2').forEach(g=>{const grp=g.dataset.group||'main';g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$$('.tabp').filter(p=>(p.dataset.group||'main')===grp).forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab))})});
 // 흐름 단계: 부드럽게 이동 + 현재 위치 표시
 $$('.proc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
 function mark(){let cur='';$$('.th').forEach(s=>{if(s.getBoundingClientRect().top<=200)cur=s.id});$$('.proc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
